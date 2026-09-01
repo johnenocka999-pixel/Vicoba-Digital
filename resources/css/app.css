@@ -1,0 +1,331 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply bg-primary-50 text-primary-900 antialiased;
+  }
+  .dark body {
+    @apply bg-primary-900 text-primary-100;
+  }
+  ::selection {
+    @apply bg-accent-500/20 text-accent-900;
+  }
+}
+
+@layer components {
+  /* ======= Buttons ======= */
+  .btn {
+    @apply inline-flex items-center justify-center font-semibold rounded-lg transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer;
+  }
+  .btn-primary {
+    @apply btn px-5 py-2.5 bg-primary-900 text-white text-sm hover:bg-primary-800 focus:ring-primary-700 shadow-sm hover:shadow-md;
+  }
+  .btn-secondary {
+    @apply btn px-5 py-2.5 bg-white text-primary-700 text-sm border border-primary-200 hover:bg-primary-50 focus:ring-accent-500 shadow-sm;
+  }
+  .btn-accent {
+    @apply btn px-5 py-2.5 bg-accent-600 text-white text-sm hover:bg-accent-700 focus:ring-accent-500 shadow-sm;
+  }
+  .btn-danger {
+    @apply btn px-5 py-2.5 bg-danger-600 text-white text-sm hover:bg-danger-700 focus:ring-danger-500 shadow-sm;
+  }
+  .btn-success {
+    @apply btn px-5 py-2.5 bg-success-600 text-white text-sm hover:bg-success-700 focus:ring-success-500 shadow-sm;
+  }
+  .btn-ghost {
+    @apply btn px-4 py-2 text-primary-600 text-sm hover:bg-primary-100 focus:ring-accent-500;
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+  .btn-lg {
+    @apply px-6 py-3 text-base;
+  }
+
+  /* ======= Cards ======= */
+  .card {
+    @apply bg-white rounded-lg border border-primary-200 shadow-sm dark:bg-primary-800 dark:border-primary-700;
+  }
+  .card-body {
+    @apply p-5;
+  }
+  .card-header {
+    @apply px-5 py-4 border-b border-primary-100 dark:border-primary-700;
+  }
+  .card-title {
+    @apply text-base font-semibold text-primary-900 dark:text-gray-100;
+  }
+  .card-subtitle {
+    @apply text-sm text-primary-500 dark:text-gray-400;
+  }
+
+  /* ======= KPI Stat Card ======= */
+  .kpi-card {
+    @apply card relative overflow-hidden;
+  }
+  .kpi-card::before {
+    content: '';
+    @apply absolute top-0 left-0 w-1 h-full rounded-l-lg;
+  }
+  .kpi-card-accent::before {
+    @apply bg-accent-500;
+  }
+  .kpi-card-success::before {
+    @apply bg-success-500;
+  }
+  .kpi-card-warning::before {
+    @apply bg-warning-500;
+  }
+  .kpi-card-danger::before {
+    @apply bg-danger-500;
+  }
+  .kpi-card-info::before {
+    @apply bg-accent-500;
+  }
+  .kpi-body {
+    @apply p-5;
+  }
+  .kpi-value {
+    @apply text-2xl font-bold text-primary-900 dark:text-white mt-1;
+  }
+  .kpi-label {
+    @apply text-sm font-medium text-primary-500 dark:text-gray-400;
+  }
+  .kpi-icon {
+    @apply w-10 h-10 rounded-lg flex items-center justify-center shrink-0;
+  }
+
+  /* ======= Status Badges ======= */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-success {
+    @apply badge bg-success-100 text-success-700 dark:bg-success-900/50 dark:text-success-300;
+  }
+  .badge-warning {
+    @apply badge bg-warning-100 text-warning-700 dark:bg-warning-900/50 dark:text-warning-300;
+  }
+  .badge-danger {
+    @apply badge bg-danger-100 text-danger-700 dark:bg-danger-900/50 dark:text-danger-300;
+  }
+  .badge-info {
+    @apply badge bg-accent-100 text-accent-700 dark:bg-accent-900/50 dark:text-accent-300;
+  }
+  .badge-neutral {
+    @apply badge bg-primary-100 text-primary-600 dark:bg-primary-700 dark:text-gray-300;
+  }
+
+  /* ======= Sidebar ======= */
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-2 text-sm font-medium rounded-lg transition-all duration-150 relative;
+  }
+  .sidebar-link-active {
+    @apply sidebar-link bg-primary-800/80 text-accent-400 shadow-sm;
+  }
+  .sidebar-link-active::before {
+    content: '';
+    @apply absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-5 bg-accent-500 rounded-full;
+  }
+  .sidebar-link-inactive {
+    @apply sidebar-link text-primary-400 hover:bg-primary-800/50 hover:text-primary-200;
+  }
+  .sidebar-section-trigger {
+    @apply select-none;
+  }
+  .sidebar-sub-link {
+    @apply flex items-center gap-3 pl-9 pr-4 py-1.5 text-sm font-medium rounded-lg transition-all duration-150 text-primary-500 hover:bg-primary-800/40 hover:text-primary-200;
+  }
+  .sidebar-sub-link-active {
+    @apply sidebar-sub-link text-accent-400 bg-primary-800/40;
+  }
+
+  /* ======= Forms ======= */
+  .form-input {
+    @apply block w-full rounded-lg border border-primary-200 px-4 py-2.5 text-sm text-primary-900 placeholder-primary-400 focus:border-accent-500 focus:ring-2 focus:ring-accent-500/20 transition-colors dark:bg-primary-700 dark:border-primary-600 dark:text-gray-100 dark:placeholder-gray-500;
+  }
+  .form-input-error {
+    @apply border-danger-500 focus:border-danger-500 focus:ring-danger-500/20;
+  }
+  .form-label {
+    @apply block text-sm font-medium text-primary-700 dark:text-gray-300 mb-1.5;
+  }
+  .form-error {
+    @apply text-xs text-danger-600 mt-1;
+  }
+  .form-select {
+    @apply form-input appearance-none;
+  }
+  .form-textarea {
+    @apply form-input min-h-[100px];
+  }
+  .form-checkbox {
+    @apply rounded border-primary-200 text-accent-600 focus:ring-accent-500 dark:border-primary-600 dark:bg-primary-700;
+  }
+
+  /* ======= Data Table ======= */
+  .table-container {
+    @apply overflow-x-auto;
+  }
+  .data-table {
+    @apply min-w-full divide-y divide-primary-200 dark:divide-primary-700;
+  }
+  .data-table thead {
+    @apply bg-primary-50 dark:bg-primary-700;
+  }
+  .data-table th {
+    @apply px-4 py-3 text-left text-xs font-semibold text-primary-500 uppercase tracking-wider dark:text-gray-400;
+  }
+  .data-table td {
+    @apply px-4 py-3 text-sm text-primary-700 dark:text-gray-300 whitespace-nowrap;
+  }
+  .data-table tbody tr {
+    @apply border-b border-primary-100 dark:border-primary-700 hover:bg-primary-50/50 dark:hover:bg-primary-700/30 transition-colors;
+  }
+
+  /* ======= Page Header ======= */
+  .page-header {
+    @apply mb-6;
+  }
+  .page-title {
+    @apply text-xl font-bold text-primary-900 dark:text-white;
+  }
+  .page-subtitle {
+    @apply text-sm text-primary-500 dark:text-gray-400 mt-0.5;
+  }
+
+  /* ======= Empty State ======= */
+  .empty-state {
+    @apply flex flex-col items-center justify-center py-12 text-center;
+  }
+  .empty-state-icon {
+    @apply w-16 h-16 text-primary-300 dark:text-primary-600 mb-4;
+  }
+  .empty-state-title {
+    @apply text-lg font-semibold text-primary-700 dark:text-gray-300;
+  }
+  .empty-state-text {
+    @apply text-sm text-primary-500 dark:text-gray-500 mt-1 max-w-sm;
+  }
+
+  /* ======= Section ======= */
+  .section-title {
+    @apply text-base font-semibold text-primary-900 dark:text-gray-100 mb-4;
+  }
+
+  /* ======= Money Display ======= */
+  .money {
+    @apply font-semibold tabular-nums;
+  }
+  .money-positive {
+    @apply money text-success-600 dark:text-success-400;
+  }
+  .money-negative {
+    @apply money text-danger-600 dark:text-danger-400;
+  }
+
+  /* ======= Toolbar ======= */
+  .toolbar {
+    @apply flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between mb-4;
+  }
+
+  /* ======= Content wrapper for consistent page width ======= */
+  .page-container {
+    @apply max-w-7xl mx-auto;
+  }
+
+  /* ======= Grid helpers ======= */
+  .stat-grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8;
+  }
+  .section-grid {
+    @apply grid grid-cols-1 lg:grid-cols-2 gap-6;
+  }
+
+  /* ======= Alert banners ======= */
+  .alert {
+    @apply flex items-start gap-3 p-4 rounded-lg text-sm;
+  }
+  .alert-success {
+    @apply alert bg-success-50 text-success-700 border border-success-200 dark:bg-success-900/20 dark:text-success-300 dark:border-success-800;
+  }
+  .alert-warning {
+    @apply alert bg-warning-50 text-warning-700 border border-warning-200 dark:bg-warning-900/20 dark:text-warning-300 dark:border-warning-800;
+  }
+  .alert-danger {
+    @apply alert bg-danger-50 text-danger-700 border border-danger-200 dark:bg-danger-900/20 dark:text-danger-300 dark:border-danger-800;
+  }
+  .alert-info {
+    @apply alert bg-accent-50 text-accent-700 border border-accent-200 dark:bg-accent-900/20 dark:text-accent-300 dark:border-accent-800;
+  }
+
+  /* ======= Loading skeleton ======= */
+  .skeleton {
+    @apply animate-pulse bg-primary-200 dark:bg-primary-700 rounded-lg;
+  }
+
+  /* ======= Avatar initials ======= */
+  .avatar {
+    @apply w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold shrink-0;
+  }
+  .avatar-sm {
+    @apply w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold shrink-0;
+  }
+}
+
+/* Toast animations */
+@keyframes slide-in-right {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+@keyframes slide-out-right {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(100%); opacity: 0; }
+}
+.toast-enter { animation: slide-in-right 0.3s ease-out; }
+.toast-exit { animation: slide-out-right 0.3s ease-in forwards; }
+
+/* Button loading spinner */
+.btn-spinner {
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    vertical-align: middle;
+    margin-right: 0.5rem;
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Smooth page transitions */
+main.auth-main { animation: fade-in 0.2s ease-out; }
+main.content-area { animation: fade-in 0.2s ease-out; }
+@keyframes fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+[x-cloak] { display: none !important; }
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { @apply bg-primary-300 dark:bg-primary-600 rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-primary-400 dark:bg-primary-500; }
+
+/* Loan overdue pulse animation */
+@keyframes pulse-danger {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4); }
+    50% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
+}
+.loan-overdue-card {
+    animation: pulse-danger 2s infinite;
+}

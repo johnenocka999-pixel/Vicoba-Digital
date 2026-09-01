@@ -1,0 +1,66 @@
+Read all project documentation in the repository docs/ docs02/ improvents/ first, especially the VICOBA requirement and UI/role docs.
+
+Then do NOT continue coding blindly.
+
+I want you to perform a full completeness audit of the current VICOBA system implementation before making more changes.
+
+Audit the project across these dimensions:
+1. roles
+2. modules
+3. workflows
+4. navigation/menu coverage
+5. dashboard coverage
+6. authorization coverage
+7. member self-service visibility
+8. missing financial screens/actions/history views
+
+Roles to audit:
+- admin
+- chairperson
+- secretary
+- treasurer
+- loan committee
+- auditor
+- member
+
+Modules to audit:
+- dashboard
+- members
+- contributions
+- social fund
+- loans
+- repayments
+- fines
+- meetings
+- reports
+- notifications
+- audit logs
+- profile/settings if present
+
+For each role, tell me:
+- what they can currently see
+- what they can currently do
+- what they should be able to see/do according to the project docs
+- what is missing or incomplete
+
+For each module, tell me:
+- what is already implemented
+- what list/create/edit/detail/report/history/self-view/approval pieces are missing
+- which roles should access it
+- whether navigation, permissions, and dashboard links are aligned
+
+Very important:
+Do not treat a module as complete just because one page exists.
+Check end-to-end workflow completeness and role completeness.
+
+Example:
+If member financial section only contains loans, audit whether contributions, social fund, repayments, fines, statements, and related summaries are missing for the member.
+
+Output format required:
+A. Current implemented features by module
+B. Missing features by module
+C. Missing role capabilities by role
+D. Navigation/permission mismatches
+E. Highest-priority fixes to implement next
+
+After the audit, start implementing the missing high-priority pieces systematically, beginning with role coverage gaps and incomplete financial workflows.

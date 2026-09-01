@@ -1,0 +1,212 @@
+<?php
+namespace Database\Seeders;
+use App\Models\AuditLog;
+use App\Models\User;
+use Carbon\Carbon;
+use Illuminate\Database\Seeder;
+class AuditSeeder extends Seeder
+{
+    public function run(): void
+    {
+        AuditLog::query()->delete();
+        $chairperson = User::where('email', 'rehema@gmail.com')->first();
+        $treasurer = User::where('email', 'asha@gmail.com')->first();
+        $secretary = User::where('email', 'juma@gmail.com')->first();
+
+        $actions = [
+            [
+                'user_id' => $chairperson->id,
+                'action_type' => 'CREATE',
+                'model_type' => 'Group',
+                'model_id' => 1,
+                'description' => 'Upendo VICOBA Group imeundwa',
+                'old_values' => null,
+                'new_values' => json_encode(['name' => 'Upendo VICOBA Group', 'status' => 'active', 'start_date' => now()->subMonths(10)->startOfWeek()->toDateTimeString()]),
+                'created_at' => now()->subMonths(10),
+            ],
+            [
+                'user_id' => $chairperson->id,
+                'action_type' => 'CREATE',
+                'model_type' => 'User',
+                'model_id' => 2,
+                'description' => 'Mtumiaji Rehema Said (Mwenyekiti) imeundwa',
+                'old_values' => null,
+                'new_values' => json_encode(['name' => 'Rehema Said', 'email' => 'rehema@gmail.com', 'phone' => '+255754123456']),
+                'created_at' => now()->subMonths(10),
+            ],
+            [
+                'user_id' => $chairperson->id,
+                'action_type' => 'CREATE',
+                'model_type' => 'User',
+                'model_id' => 3,
+                'description' => 'Mtumiaji Asha Juma (Mwekunzi wa Fedha) imeundwa',
+                'old_values' => null,
+                'new_values' => json_encode(['name' => 'Asha Juma', 'email' => 'asha@gmail.com', 'phone' => '+255782654789']),
+                'created_at' => now()->subMonths(10),
+            ],
+            [
+                'user_id' => $secretary->id,
+                'action_type' => 'CREATE',
+                'model_type' => 'User',
+                'model_id' => 4,
+                'description' => 'Mtumiaji Juma Hassan (Katibu) imeundwa',
+                'old_values' => null,
+                'new_values' => json_encode(['name' => 'Juma Hassan', 'email' => 'juma@gmail.com', 'phone' => '+255687321654']),
+                'created_at' => now()->subMonths(10),
+            ],
+            [
+                'user_id' => $chairperson->id,
+                'action_type' => 'UPDATE',
+                'model_type' => 'Group',
+                'model_id' => 1,
+                'description' => 'Katiba ya kikundi imepitishwa na kuchapishwa',
+                'old_values' => json_encode(['status' => 'pending']),
+                'new_values' => json_encode(['status' => 'active']),
+                'created_at' => now()->subMonths(10)->addDays(3),
+            ],
+            [
+                'user_id' => $treasurer->id,
+                'action_type' => 'CREATE',
+                'model_type' => 'Contribution',
+                'model_id' => 1,
+                'description' => 'Mzunguko wa kwanza wa michango ya kila wiki umerekodwa',
+                'old_values' => null,
+                'new_values' => json_encode(['amount' => 230000, 'type' => 'weekly', 'week' => 1]),
+                'created_at' => now()->subMonths(9),
+            ],
+            [
+                'user_id' => $chairperson->id,
+                'action_type' => 'APPROVE',
+                'model_type' => 'Loan',
+                'model_id' => 1,
+                'description' => 'Mkopo wa 100,000 TSh umekubaliwa kwa Neema Hassan',
+                'old_values' => json_encode(['status' => 'pending']),
+                'new_values' => json_encode(['status' => 'approved', 'approved_by' => $chairperson->id, 'approved_at' => now()->subMonths(4)->toDateTimeString()]),
+                'created_at' => now()->subMonths(4),
+            ],
+            [
+                'user_id' => $treasurer->id,
+                'action_type' => 'CREATE',
+                'model_type' => 'LoanRepayment',
+                'model_id' => 1,
+                'description' => 'Malipo ya 28,000 TSh yamepokelewa kutoka kwa Neema',
+                'old_values' => null,
+                'new_values' => json_encode(['amount' => 28000, 'loan_id' => 1, 'payment_date' => now()->subMonths(4)->addWeeks(3)->toDateTimeString()]),
+                'created_at' => now()->subMonths(4)->addWeeks(3),
+            ],
+            [
+                'user_id' => $treasurer->id,
+                'action_type' => 'CREATE',
+                'model_type' => 'LoanRepayment',
+                'model_id' => 4,
+                'description' => 'Malipo ya mwisho ya 26,000 TSh kutoka kwa Neema - mkopo umekamilika',
+                'old_values' => json_encode(['status' => 'active']),
+                'new_values' => json_encode(['status' => 'completed', 'amount' => 26000]),
+                'created_at' => now()->subMonths(2)->addWeek(1),
+            ],
+            [
+                'user_id' => $chairperson->id,
+                'action_type' => 'APPROVE',
+                'model_type' => 'Loan',
+                'model_id' => 2,
+                'description' => 'Mkopo wa 80,000 TSh umekubaliwa kwa Baraka John',
+                'old_values' => json_encode(['status' => 'pending']),
+                'new_values' => json_encode(['status' => 'approved', 'approved_by' => $chairperson->id]),
+                'created_at' => now()->subMonths(3),
+            ],
+            [
+                'user_id' => $chairperson->id,
+                'action_type' => 'APPROVE',
+                'model_type' => 'Loan',
+                'model_id' => 3,
+                'description' => 'Mkopo wa 150,000 TSh umekubaliwa kwa David Mwangi',
+                'old_values' => json_encode(['status' => 'pending']),
+                'new_values' => json_encode(['status' => 'approved', 'approved_by' => $chairperson->id]),
+                'created_at' => now()->subMonths(1)->addWeek(1),
+            ],
+            [
+                'user_id' => $treasurer->id,
+                'action_type' => 'CREATE',
+                'model_type' => 'SocialFundDisbursement',
+                'model_id' => 1,
+                'description' => 'Fedha ya jamii ya 50,000 TSh imetolewa kwa Neema (dharura ya matibabu)',
+                'old_values' => null,
+                'new_values' => json_encode(['amount' => 50000, 'beneficiary' => 'Neema Hassan', 'purpose' => 'Medical emergency']),
+                'created_at' => now()->subMonths(6),
+            ],
+            [
+                'user_id' => $treasurer->id,
+                'action_type' => 'CREATE',
+                'model_type' => 'SocialFundDisbursement',
+                'model_id' => 2,
+                'description' => 'Fedha ya jamii ya 40,000 TSh imetolewa kwa Grace (maombolezo)',
+                'old_values' => null,
+                'new_values' => json_encode(['amount' => 40000, 'beneficiary' => 'Grace Peter', 'purpose' => 'Bereavement support']),
+                'created_at' => now()->subMonths(4),
+            ],
+            [
+                'user_id' => $secretary->id,
+                'action_type' => 'CREATE',
+                'model_type' => 'Meeting',
+                'model_id' => 1,
+                'description' => 'Mkutano wa kwanza wa VICOBA umerekodwa',
+                'old_values' => null,
+                'new_values' => json_encode(['title' => 'Inaugural VICOBA Meeting', 'status' => 'completed']),
+                'created_at' => now()->subMonths(9),
+            ],
+            [
+                'user_id' => $chairperson->id,
+                'action_type' => 'APPROVE',
+                'model_type' => 'Loan',
+                'model_id' => 4,
+                'description' => 'Mkopo wa 120,000 TSh umekubaliwa kwa Grace Peter',
+                'old_values' => json_encode(['status' => 'pending']),
+                'new_values' => json_encode(['status' => 'approved', 'approved_by' => $chairperson->id]),
+                'created_at' => now()->subMonths(2),
+            ],
+            [
+                'user_id' => $chairperson->id,
+                'action_type' => 'APPROVE',
+                'model_type' => 'Loan',
+                'model_id' => 5,
+                'description' => 'Mkopo wa 200,000 TSh umekubaliwa kwa Hussein Ali',
+                'old_values' => json_encode(['status' => 'pending']),
+                'new_values' => json_encode(['status' => 'approved', 'approved_by' => $chairperson->id]),
+                'created_at' => now()->subMonths(1),
+            ],
+            [
+                'user_id' => $chairperson->id,
+                'action_type' => 'REJECT',
+                'model_type' => 'Loan',
+                'model_id' => 8,
+                'description' => 'Ombi la mkopo kutoka kwa Musa Ibrahim limekataliwa - limezidi kikomo',
+                'old_values' => json_encode(['status' => 'pending']),
+                'new_values' => json_encode(['status' => 'rejected', 'notes' => 'Exceeds maximum single loan limit for new applicants']),
+                'created_at' => now()->subDays(3),
+            ],
+            [
+                'user_id' => $chairperson->id,
+                'action_type' => 'LOGIN',
+                'model_type' => 'User',
+                'model_id' => $chairperson->id,
+                'description' => 'Mwenyekiti ameingia kwenye mfumo',
+                'old_values' => null,
+                'new_values' => json_encode(['ip' => '192.168.1.100', 'browser' => 'Chrome']),
+                'created_at' => now()->subHours(2),
+            ],
+            [
+                'user_id' => $treasurer->id,
+                'action_type' => 'LOGIN',
+                'model_type' => 'User',
+                'model_id' => $treasurer->id,
+                'description' => 'Mwekunzi wa fedha ameingia kwenye mfumo',
+                'old_values' => null,
+                'new_values' => json_encode(['ip' => '192.168.1.101', 'browser' => 'Firefox']),
+                'created_at' => now()->subHours(1),
+            ],
+        ];
+        foreach ($actions as $action) {
+            AuditLog::create($action);
+        }
+    }
+}
