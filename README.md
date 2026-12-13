@@ -369,23 +369,7 @@ PUSHER_APP_CLUSTER=mt1
 | `SANCTUM_STATEFUL_DOMAINS` | Comma-separated domains allowed for SPA auth    |
 | `PUSHER_*`              | Optional WebSocket broadcast credentials           |
 
----
-
-## 👤 Demo Credentials
-
-The seeders create a realistic dataset for the **Upendo VICOBA Group**: 3 leadership officers, 20 active members, plus pending/approved/rejected join-request applicants, 10 weeks of contribution history, loans with amortization schedules, audit logs, notifications, savings goals, meetings, and chat history — so the system feels live from first login.
-
-| Role         | Email            | Password |
-| ------------ | ---------------- | -------- |
-| Chairperson  | `rehema@gmail.com` | `password` |
-| Treasurer    | `asha@gmail.com`   | `password` |
-| Secretary    | `juma@gmail.com`   | `password` |
-| Member       | `neema@gmail.com`  | `password` |
-
-Additional members use `<firstname>@gmail.com` (e.g. `baraka@gmail.com`, `amina@gmail.com`). Demo passwords are stored with `Hash::make()` in the seeder — change them before any real use.
-
----
-
+--
 ## 🧭 Usage
 
 Typical workflows by role:
