@@ -548,23 +548,7 @@ php artisan schedule:work
 - Loan scoring, risk analysis, and AI-based anomaly detection
 - Multi-tenancy for independent VICOBA groups
 
----
-
-## 📷 Screenshots
-
-> Screenshots are not yet included in this repository at the main project root.
-
-To add them, drop images into a `screenshots/` folder and reference them here, e.g.:
-
-```markdown
-| Login | Dashboard |
-| ----- | --------- |
-| ![Login](./screenshots/login.png) | ![Dashboard](./screenshots/dashboard.png) |
-```
-
-Suggested captures: landing page, login, chairperson dashboard, contribution form, loan amortization view, report output, and the chat interface.
-
----
+--
 
 ## 🤝 Contributing
 
@@ -578,21 +562,3 @@ Contributions are welcome. Suggested workflow:
 6. Open a pull request
 
 ---
-
-## 📄 License
-
-**MIT** — declared in `composer.json` (inherited from the Laravel skeleton). A dedicated `LICENSE` file is not currently present in the repository; consider adding one before public release.
-
----
-
-## 👨‍💻 Author
-
-**SkyTech** · `skymakx`
-
-* GitHub: [@skymakx](https://github.com/skymakx)
-* Brand identity: **SkyTech**
-* Name / professional links: not provided — add them here if desired.
-
----
-
-> This project demonstrates the practical application of Laravel 10, MySQL, and Tailwind CSS to solve a real community-banking problem — combining role-based access control, financial integrity, automation, and multi-channel communication into one maintainable platform.
